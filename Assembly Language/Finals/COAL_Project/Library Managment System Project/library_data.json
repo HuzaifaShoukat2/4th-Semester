@@ -1,0 +1,141 @@
+{
+  "books": {
+    "101": {
+      "title": "Computer Organization & Architecture",
+      "author": "William Stallings",
+      "issued": false,
+      "category": "Computer Architecture",
+      "shelf": "A-01",
+      "issued_to": "",
+      "student_id": "",
+      "issued_at": "",
+      "due_date": ""
+    },
+    "102": {
+      "title": "Assembly Language for x86 Processors",
+      "author": "Kip Irvine",
+      "issued": true,
+      "category": "Systems Programming",
+      "shelf": "A-04",
+      "issued_to": "kamran",
+      "student_id": "bcb-",
+      "issued_at": "2026-12-10",
+      "due_date": "2026-12-24"
+    },
+    "103": {
+      "title": "Operating System Concepts",
+      "author": "Abraham Silberschatz",
+      "issued": false,
+      "category": "Operating Systems",
+      "shelf": "B-02",
+      "issued_to": "",
+      "student_id": "",
+      "issued_at": "",
+      "due_date": ""
+    },
+    "104": {
+      "title": "Introduction to Computer Security",
+      "author": "Matt Bishop",
+      "issued": false,
+      "category": "Cyber Security",
+      "shelf": "C-01",
+      "issued_to": "",
+      "student_id": "",
+      "issued_at": "",
+      "due_date": ""
+    }
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-10 14:32:56",
+      "action": "ISSUE_BOOK",
+      "book_id": "102",
+      "title": "Assembly Language for x86 Processors",
+      "details": "Issued to kamran (bcb-) until 2026-12-24."
+    },
+    {
+      "timestamp": "2026-12-10 14:31:21",
+      "action": "RETURN_BOOK",
+      "book_id": "101",
+      "title": "Computer Organization & Architecture",
+      "details": "Returned by Husnain."
+    },
+    {
+      "timestamp": "2026-12-10 14:30:41",
+      "action": "ISSUE_BOOK",
+      "book_id": "101",
+      "title": "Computer Organization & Architecture",
+      "details": "Issued to Husnain (055) until 2026-12-24."
+    },
+    {
+      "timestamp": "2026-12-10 14:30:15",
+      "action": "DELETE_BOOK",
+      "book_id": "105",
+      "title": "SUALEH",
+      "details": "Removed from inventory."
+    },
+    {
+      "timestamp": "2026-12-10 14:29:19",
+      "action": "ADD_BOOK",
+      "book_id": "105",
+      "title": "SUALEH",
+      "details": "Added by SUALEH (Cyber Security, Shelf Main)."
+    },
+    {
+      "timestamp": "2026-12-10 14:16:35",
+      "action": "RETURN_BOOK",
+      "book_id": "103",
+      "title": "Operating System Concepts",
+      "details": "Returned by Huzaifa Shoukat Ali."
+    },
+    {
+      "timestamp": "2026-12-10 14:16:25",
+      "action": "DELETE_BOOK",
+      "book_id": "106",
+      "title": "SUALEH",
+      "details": "Removed from inventory."
+    },
+    {
+      "timestamp": "2026-12-10 14:15:42",
+      "action": "ADD_BOOK",
+      "book_id": "106",
+      "title": "SUALEH",
+      "details": "Added by SUALEH (Cyber Security, Shelf Main)."
+    },
+    {
+      "timestamp": "2026-12-10 12:28:50",
+      "action": "DELETE_BOOK",
+      "book_id": "105",
+      "title": "JHAV",
+      "details": "Removed from inventory."
+    },
+    {
+      "timestamp": "2026-12-10 12:27:21",
+      "action": "ADD_BOOK",
+      "book_id": "105",
+      "title": "JHAV",
+      "details": "Added by zx (Cyber Security, Shelf Main)."
+    },
+    {
+      "timestamp": "2026-12-10 12:26:14",
+      "action": "RETURN_BOOK",
+      "book_id": "102",
+      "title": "Assembly Language for x86 Processors",
+      "details": "Returned by Husnain."
+    },
+    {
+      "timestamp": "2026-12-10 12:25:52",
+      "action": "ISSUE_BOOK",
+      "book_id": "102",
+      "title": "Assembly Language for x86 Processors",
+      "details": "Issued to Husnain (BCB-25S-017) until 2026-12-24."
+    },
+    {
+      "timestamp": "2026-12-10 01:59:56",
+      "action": "SYSTEM_RESET",
+      "book_id": "101-104",
+      "title": "Catalog Reset to Default",
+      "details": "Restored original SMIU Library inventory."
+    }
+  ]
+}

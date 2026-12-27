@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMIU Library Management System</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">SMIU Library</span>
+          <span class="brand-sub">Management System</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">&times;</button>
+      </div>
+
+      <div class="nav-group-label">Workspace</div>
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-view="catalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Book Catalog</span>
+          <span class="nav-badge" id="catalogCountBadge">0</span>
+        </button>
+
+        <button class="nav-item" data-view="circulation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          <span>Issue &amp; Return</span>
+          <span class="nav-badge badge-amber" id="issuedCountBadge">0</span>
+        </button>
+
+        <button class="nav-item" data-view="logs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Activity Logs</span>
+          <span class="nav-badge" id="historyCountBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="nav-group-label">Data &amp; Backup</div>
+      <div class="sidebar-actions">
+        <a href="/api/export/csv" class="btn btn-secondary btn-sm btn-full">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Catalog (CSV)
+        </a>
+        <a href="/api/export/json" class="btn btn-secondary btn-sm btn-full">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Backup Store (JSON)
+        </a>
+        <button class="btn btn-ghost-danger btn-sm btn-full" id="btnResetDefaults">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Reset to Defaults
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="btnQuickIssue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/></svg>
+            <span>Issue / Return</span>
+          </button>
+          <button class="btn btn-primary" id="btnAddBookTop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Book</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- SECTION 1: DASHBOARD -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Books</span>
+                <span class="kpi-icon icon-indigo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="statTotal">0</div>
+              <div class="kpi-sub">Total records in inventory</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Available</span>
+                <span class="kpi-icon icon-emerald">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="statAvailable">0</div>
+              <div class="kpi-sub">On shelf &amp; ready to issue</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Issued</span>
+                <span class="kpi-icon icon-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="statIssued">0</div>
+              <div class="kpi-sub">Currently checked out</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Overdue</span>
+                <span class="kpi-icon icon-rose">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="statOverdue">0</div>
+              <div class="kpi-sub">Past due return date</div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel-card">
+              <div class="panel-header">
+                <h2>Inventory by Category</h2>
+                <button class="btn btn-secondary btn-sm" data-jump="catalog">View Catalog</button>
+              </div>
+              <div id="categoryBreakdown" class="category-bars"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <h2>Recent Activity</h2>
+                <button class="btn btn-secondary btn-sm" data-jump="logs">All Logs</button>
+              </div>
+              <div id="recentActivityList" class="compact-logs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: BOOK CATALOG -->
+        <section id="view-catalog" class="view-section" hidden>
+          <div class="toolbar-card">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="searchInput" placeholder="Search by Book ID, title, author, or category... (Press /)" autocomplete="off" />
+              <button class="search-clear" id="clearSearch" title="Clear search" hidden>&times;</button>
+            </div>
+
+            <div class="filter-group">
+              <div class="segmented" id="statusFilter">
+                <button class="seg-btn active" data-status="all">All</button>
+                <button class="seg-btn" data-status="available">Available</button>
+                <button class="seg-btn" data-status="issued">Issued</button>
+                <button class="seg-btn" data-status="overdue">Overdue</button>
+              </div>
+
+              <select id="categoryFilter" class="select-input" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+              </select>
+
+              <select id="sortSelect" class="select-input" aria-label="Sort books">
+                <option value="id-asc">Sort: ID (Asc)</option>
+                <option value="id-desc">Sort: ID (Desc)</option>
+                <option value="title-asc">Sort: Title (A-Z)</option>
+                <option value="status">Sort: Status</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="tableContainer" class="table-card">
+            <div class="table-responsive">
+              <table class="book-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Book Title &amp; Author</th>
+                    <th>Category &amp; Shelf</th>
+                    <th>Status</th>
+                    <th class="text-right">Manage</th>
+                  </tr>
+                </thead>
+                <tbody id="bookTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="emptyState" class="empty-state" hidden>
+            <h3>No matching books found</h3>
+            <p>Try adjusting your search query or filters, or add a new book to the catalog.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 3: ISSUE & RETURN (CIRCULATION DESK) -->
+        <section id="view-circulation" class="view-section" hidden>
+          <div class="circulation-grid">
+            <!-- Issue Book Panel -->
+            <div class="panel-card">
+              <div class="panel-header">
+                <h2>Issue a Book (Checkout)</h2>
+                <span class="status-badge status-available">Checkout</span>
+              </div>
+
+              <form id="circulationIssueForm" class="stack-form">
+                <div class="form-group">
+                  <label for="circBookSearch">Find Available Book *</label>
+                  <div class="search-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="circBookSearch" placeholder="Search available books by ID, title, or author..." autocomplete="off" />
+                    <button type="button" class="search-clear" id="clearCircSearch" title="Clear search" hidden>&times;</button>
+                  </div>
+                  <div class="book-picker-list" id="circBookResults"></div>
+                  <input type="hidden" id="circSelectedBookId" />
+                </div>
+
+                <div class="issue-preview" id="circBookPreview" hidden></div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="circBorrowerInput">Borrower Name *</label>
+                    <input type="text" id="circBorrowerInput" placeholder="e.g. Huzaifa Shoukat" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="circStudentIdInput">Roll Number / Student ID</label>
+                    <input type="text" id="circStudentIdInput" placeholder="e.g. BCB-25S-044" />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="circLoanDays">Loan Duration</label>
+                    <select id="circLoanDays">
+                      <option value="7">7 Days</option>
+                      <option value="14" selected>14 Days (Standard)</option>
+                      <option value="30">30 Days</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Calculated Due Date</label>
+                    <input type="text" id="circDuePreview" disabled />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="circIssueBtn">
+                  Confirm Book Checkout
+                </button>
+              </form>
+            </div>
+
+            <!-- Return Book Panel -->
+            <div class="panel-card">
+              <div class="panel-header">
+                <h2>Return a Book (Check-in)</h2>
+                <span class="status-badge status-issued" id="activeCheckoutsBadge">0 Active</span>
+              </div>
+
+              <div class="search-wrap mb-14">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="returnSearchInput" placeholder="Filter issued books by ID, title, or borrower..." autocomplete="off" />
+              </div>
+
+              <div id="issuedBooksList" class="issued-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: ACTIVITY LOGS -->
+        <section id="view-logs" class="view-section" hidden>
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>System &amp; Circulation Logs</h2>
+              <div class="segmented" id="logFilter">
+                <button class="seg-btn active" data-log="all">All</button>
+                <button class="seg-btn" data-log="ISSUE_BOOK">Issued</button>
+                <button class="seg-btn" data-log="RETURN_BOOK">Returned</button>
+                <button class="seg-btn" data-log="ADD_BOOK">Added</button>
+                <button class="seg-btn" data-log="EDIT_BOOK">Edited</button>
+                <button class="seg-btn" data-log="DELETE_BOOK">Deleted</button>
+              </div>
+            </div>
+            <div id="historyList" class="history-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT BOOK -->
+  <div class="modal-backdrop" id="bookModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
+      <div class="modal-header">
+        <h3 id="bookModalTitle">Add New Book Record</h3>
+        <button class="modal-close" data-close="bookModal">&times;</button>
+      </div>
+      <form id="bookForm">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bookIdInput">Unique Book ID *</label>
+              <input type="text" id="bookIdInput" placeholder="e.g. 105" required />
+            </div>
+            <div class="form-group">
+              <label for="bookShelfInput">Shelf Location</label>
+              <input type="text" id="bookShelfInput" placeholder="e.g. C-02" value="Main" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="bookTitleInput">Book Title *</label>
+            <input type="text" id="bookTitleInput" placeholder="e.g. Network Security Essentials" required />
+          </div>
+          <div class="form-group">
+            <label for="bookAuthorInput">Author Name *</label>
+            <input type="text" id="bookAuthorInput" placeholder="e.g. William Stallings" required />
+          </div>
+          <div class="form-group">
+            <label for="bookCategoryInput">Category</label>
+            <input type="text" id="bookCategoryInput" list="categorySuggestions" placeholder="e.g. Cyber Security" value="Cyber Security" />
+            <datalist id="categorySuggestions">
+              <option value="Cyber Security"></option>
+              <option value="Computer Architecture"></option>
+              <option value="Operating Systems"></option>
+              <option value="Systems Programming"></option>
+              <option value="Networking"></option>
+              <option value="Algorithms &amp; Data Structures"></option>
+            </datalist>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="bookModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="bookSubmitBtn">Save Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRM ACTION -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Confirm Action</h3>
+        <button class="modal-close" data-close="confirmModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="muted"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close="confirmModal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmProceedBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "policy_version": "1.0.0",
+    "framework": "NIST SP 800-207 Zero Trust Architecture",
+    "default_action": "DENY"
+  },
+  "user_roles": [
+    "Finance Manager",
+    "HR Specialist",
+    "Sys Admin",
+    "Guest User"
+  ],
+  "network_zones": {
+    "Finance Subnet": {
+      "cidr": "10.10.10.0/24",
+      "is_internal": true,
+      "trust_level": "Restricted",
+      "description": "Corporate finance workstations and accounting endpoints"
+    },
+    "HR Subnet": {
+      "cidr": "10.10.20.0/24",
+      "is_internal": true,
+      "trust_level": "Restricted",
+      "description": "Human resources department endpoints"
+    },
+    "Admin Subnet": {
+      "cidr": "10.10.30.0/24",
+      "is_internal": true,
+      "trust_level": "High-Assurance",
+      "description": "Privileged IT administration jump hosts"
+    },
+    "Guest Wi-Fi": {
+      "cidr": "192.168.100.0/24",
+      "is_internal": false,
+      "trust_level": "Untrusted",
+      "description": "Public visitor wireless network isolated from internal assets"
+    },
+    "Database Cluster": {
+      "cidr": "10.20.10.0/24",
+      "is_internal": true,
+      "trust_level": "Critical",
+      "description": "Core financial and enterprise relational database nodes"
+    },
+    "Domain Controller": {
+      "cidr": "10.20.20.0/24",
+      "is_internal": true,
+      "trust_level": "Mission-Critical",
+      "description": "Identity provider, Active Directory, and Kerberos authentication servers"
+    },
+    "Internal Servers": {
+      "cidr": "10.20.30.0/24",
+      "is_internal": true,
+      "trust_level": "Internal",
+      "description": "Shared internal application and intranet services"
+    }
+  },
+  "protocols": {
+    "HTTPS (443)": {
+      "port": 443,
+      "encrypted": true,
+      "description": "Encrypted web and API traffic"
+    },
+    "PostgreSQL/TLS (5432)": {
+      "port": 5432,
+      "encrypted": true,
+      "description": "Encrypted relational database client connection"
+    },
+    "SSH (22)": {
+      "port": 22,
+      "encrypted": true,
+      "description": "Encrypted remote administration shell"
+    },
+    "LDAPS (636)": {
+      "port": 636,
+      "encrypted": true,
+      "description": "Encrypted directory service queries"
+    },
+    "RDP (3389)": {
+      "port": 3389,
+      "encrypted": true,
+      "description": "Remote Desktop Protocol for server management"
+    },
+    "SMB (445)": {
+      "port": 445,
+      "encrypted": true,
+      "description": "Server Message Block file sharing"
+    },
+    "HTTP (80)": {
+      "port": 80,
+      "encrypted": false,
+      "description": "Unencrypted plaintext web traffic (disallowed on sensitive zones)"
+    }
+  },
+  "isolation_rules": {
+    "untrusted_source_zones": ["Guest Wi-Fi"],
+    "blocked_for_internal": true
+  },
+  "target_policies": {
+    "Database Cluster": {
+      "allowed_roles": ["Finance Manager"],
+      "min_health_score": 80,
+      "allowed_protocols": ["HTTPS (443)", "PostgreSQL/TLS (5432)"],
+      "rule_name": "Least Privilege Rule",
+      "nist_reference": "NIST SP 800-207 Tenet 4 & 5 (Least Privilege & Dynamic Policy)"
+    },
+    "Domain Controller": {
+      "allowed_roles": ["Sys Admin"],
+      "min_health_score": 90,
+      "allowed_protocols": ["HTTPS (443)", "SSH (22)", "LDAPS (636)", "RDP (3389)"],
+      "rule_name": "High-Security Rule",
+      "nist_reference": "NIST SP 800-207 Tenet 3 & 7 (Per-Session Privileged Assurance)"
+    },
+    "Internal Servers": {
+      "allowed_roles": ["Finance Manager", "HR Specialist", "Sys Admin"],
+      "min_health_score": 70,
+      "allowed_protocols": ["HTTPS (443)", "SSH (22)", "SMB (445)"],
+      "rule_name": "Internal Microsegmentation Rule",
+      "nist_reference": "NIST SP 800-207 Tenet 2 (Secure Communication Regardless of Location)"
+    },
+    "Finance Subnet": {
+      "allowed_roles": ["Finance Manager", "Sys Admin"],
+      "min_health_score": 75,
+      "allowed_protocols": ["HTTPS (443)", "SMB (445)"],
+      "rule_name": "Departmental Microsegmentation Rule",
+      "nist_reference": "NIST SP 800-207 (Zone-to-Zone Segmentation)"
+    },
+    "HR Subnet": {
+      "allowed_roles": ["HR Specialist", "Sys Admin"],
+      "min_health_score": 75,
+      "allowed_protocols": ["HTTPS (443)", "SMB (445)"],
+      "rule_name": "Departmental Microsegmentation Rule",
+      "nist_reference": "NIST SP 800-207 (Zone-to-Zone Segmentation)"
+    },
+    "Admin Subnet": {
+      "allowed_roles": ["Sys Admin"],
+      "min_health_score": 85,
+      "allowed_protocols": ["HTTPS (443)", "SSH (22)", "RDP (3389)"],
+      "rule_name": "Admin Jump-Host Segmentation Rule",
+      "nist_reference": "NIST SP 800-207 (Privileged Access Isolation)"
+    }
+  }
+}
